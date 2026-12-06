@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ProntoGo architecture
+- Keep every workspace section in a separate TanStack file route and the shared shell around the root Outlet, so navigation and deep links remain real pages.
+- Keep demonstration data and workflow transitions in the client-safe provider-state reducer, with one root ProviderStore; this prototype explicitly uses session-only state and no live integrations.
+- Enforce worker eligibility, exclusive reservation, deadline checks, fixed-price consistency, and customer-confirmed assignments in the reducer, not only the UI, so every screen follows the same rules.
+- Store filter and tab selections in validated root search parameters, so navigation preserves shareable filtering.
+- Keep all semantic palette and shared layout styles in styles.css; use reusable ProntoGo controls and Lucide service icons instead of external decorative images.

@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OffersRouteImport } from './routes/offers'
+import { Route as PenaltiesRouteImport } from './routes/penalties'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RequestsRouteImport } from './routes/requests'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as VerificationRouteImport } from './routes/verification'
+import { Route as WorkersRouteImport } from './routes/workers'
+import { Route as OffersOfferIdRouteImport } from './routes/offers_.$offerId'
+import { Route as RequestsRequestIdRouteImport } from './routes/requests_.$requestId'
+import { Route as WorkersWorkerIdRouteImport } from './routes/workers_.$workerId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersRoute = OffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenaltiesRoute = PenaltiesRouteImport.update({
+  id: '/penalties',
+  path: '/penalties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsRoute = RequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkersRoute = WorkersRouteImport.update({
+  id: '/workers',
+  path: '/workers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersOfferIdRoute = OffersOfferIdRouteImport.update({
+  id: '/offers_/$offerId',
+  path: '/offers/$offerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsRequestIdRoute = RequestsRequestIdRouteImport.update({
+  id: '/requests_/$requestId',
+  path: '/requests/$requestId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkersWorkerIdRoute = WorkersWorkerIdRouteImport.update({
+  id: '/workers_/$workerId',
+  path: '/workers/$workerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/penalties': typeof PenaltiesRoute
+  '/profile': typeof ProfileRoute
+  '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/verification': typeof VerificationRoute
+  '/workers': typeof WorkersRoute
+  '/offers/$offerId': typeof OffersOfferIdRoute
+  '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/workers/$workerId': typeof WorkersWorkerIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/penalties': typeof PenaltiesRoute
+  '/profile': typeof ProfileRoute
+  '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/verification': typeof VerificationRoute
+  '/workers': typeof WorkersRoute
+  '/offers/$offerId': typeof OffersOfferIdRoute
+  '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/workers/$workerId': typeof WorkersWorkerIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/penalties': typeof PenaltiesRoute
+  '/profile': typeof ProfileRoute
+  '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/verification': typeof VerificationRoute
+  '/workers': typeof WorkersRoute
+  '/offers_/$offerId': typeof OffersOfferIdRoute
+  '/requests_/$requestId': typeof RequestsRequestIdRoute
+  '/workers_/$workerId': typeof WorkersWorkerIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/notifications'
+    | '/offers'
+    | '/penalties'
+    | '/profile'
+    | '/requests'
+    | '/services'
+    | '/settings'
+    | '/verification'
+    | '/workers'
+    | '/offers/$offerId'
+    | '/requests/$requestId'
+    | '/workers/$workerId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/notifications'
+    | '/offers'
+    | '/penalties'
+    | '/profile'
+    | '/requests'
+    | '/services'
+    | '/settings'
+    | '/verification'
+    | '/workers'
+    | '/offers/$offerId'
+    | '/requests/$requestId'
+    | '/workers/$workerId'
+  id:
+    | '__root__'
+    | '/'
+    | '/notifications'
+    | '/offers'
+    | '/penalties'
+    | '/profile'
+    | '/requests'
+    | '/services'
+    | '/settings'
+    | '/verification'
+    | '/workers'
+    | '/offers_/$offerId'
+    | '/requests_/$requestId'
+    | '/workers_/$workerId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NotificationsRoute: typeof NotificationsRoute
+  OffersRoute: typeof OffersRoute
+  PenaltiesRoute: typeof PenaltiesRoute
+  ProfileRoute: typeof ProfileRoute
+  RequestsRoute: typeof RequestsRoute
+  ServicesRoute: typeof ServicesRoute
+  SettingsRoute: typeof SettingsRoute
+  VerificationRoute: typeof VerificationRoute
+  WorkersRoute: typeof WorkersRoute
+  OffersOfferIdRoute: typeof OffersOfferIdRoute
+  RequestsRequestIdRoute: typeof RequestsRequestIdRoute
+  WorkersWorkerIdRoute: typeof WorkersWorkerIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers': {
+      id: '/offers'
+      path: '/offers'
+      fullPath: '/offers'
+      preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penalties': {
+      id: '/penalties'
+      path: '/penalties'
+      fullPath: '/penalties'
+      preLoaderRoute: typeof PenaltiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests': {
+      id: '/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof RequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workers': {
+      id: '/workers'
+      path: '/workers'
+      fullPath: '/workers'
+      preLoaderRoute: typeof WorkersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers_/$offerId': {
+      id: '/offers_/$offerId'
+      path: '/offers/$offerId'
+      fullPath: '/offers/$offerId'
+      preLoaderRoute: typeof OffersOfferIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests_/$requestId': {
+      id: '/requests_/$requestId'
+      path: '/requests/$requestId'
+      fullPath: '/requests/$requestId'
+      preLoaderRoute: typeof RequestsRequestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workers_/$workerId': {
+      id: '/workers_/$workerId'
+      path: '/workers/$workerId'
+      fullPath: '/workers/$workerId'
+      preLoaderRoute: typeof WorkersWorkerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NotificationsRoute: NotificationsRoute,
+  OffersRoute: OffersRoute,
+  PenaltiesRoute: PenaltiesRoute,
+  ProfileRoute: ProfileRoute,
+  RequestsRoute: RequestsRoute,
+  ServicesRoute: ServicesRoute,
+  SettingsRoute: SettingsRoute,
+  VerificationRoute: VerificationRoute,
+  WorkersRoute: WorkersRoute,
+  OffersOfferIdRoute: OffersOfferIdRoute,
+  RequestsRequestIdRoute: RequestsRequestIdRoute,
+  WorkersWorkerIdRoute: WorkersWorkerIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

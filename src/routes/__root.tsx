@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ProviderStore } from "../components/prontogo/store";
+import { AppShell } from "../components/prontogo/shell";
 
 function NotFoundComponent() {
   return (
@@ -74,6 +76,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  validateSearch: (
+    raw: Record<string, unknown>,
+  ): {
+    q?: string;
+    category?: string;
+    status?: string;
+    pricing?: string;
+    sort?: string;
+    location?: string;
+    date?: string;
+  } => ({
+    ...(typeof raw["q"] === "string" ? { q: raw["q"] } : {}),
+    ...(typeof raw["category"] === "string" ? { category: raw["category"] } : {}),
+    ...(typeof raw["status"] === "string" ? { status: raw["status"] } : {}),
+    ...(typeof raw["pricing"] === "string" ? { pricing: raw["pricing"] } : {}),
+    ...(typeof raw["sort"] === "string" ? { sort: raw["sort"] } : {}),
+    ...(typeof raw["location"] === "string" ? { location: raw["location"] } : {}),
+    ...(typeof raw["date"] === "string" ? { date: raw["date"] } : {}),
+  }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -81,21 +102,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "ProntoGo | Provider Workspace" },
+      {
+        name: "description",
+        content:
+          "Manage your local services, customer requests, and worker assignments with ProntoGo.",
+      },
+      { name: "author", content: "ProntoGo" },
+      { property: "og:title", content: "ProntoGo | Provider Workspace" },
+      { property: "og:description", content: "Your local service provider workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +154,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ProviderStore>
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      </ProviderStore>
     </QueryClientProvider>
   );
 }
