@@ -35,3 +35,5 @@ use the editor.
 - Enforce worker eligibility, exclusive reservation, deadline checks, fixed-price consistency, and customer-confirmed assignments in the reducer, not only the UI, so every screen follows the same rules.
 - Store filter and tab selections in validated root search parameters, so navigation preserves shareable filtering.
 - Keep all semantic palette and shared layout styles in styles.css; use reusable ProntoGo controls and Lucide service icons instead of external decorative images.
+- Keep the grouped page menu, page finder, and mobile shortcuts in the shared shell using the same navigation metadata, so labels and destinations stay consistent.
+- Show labeled drawer navigation on tablet widths rather than automatically hiding labels, so pages remain discoverable.

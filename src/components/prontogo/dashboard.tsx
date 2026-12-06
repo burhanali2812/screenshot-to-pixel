@@ -29,7 +29,7 @@ export function Dashboard() {
         <div>
           <div className="eyebrow">YOUR WORKSPACE AT A GLANCE</div>
           <h1>Dashboard</h1>
-          <p>A little overview. A lot of possibilities.</p>
+          <p>Your requests, team, and jobs — all in one place.</p>
         </div>
         <span className="date-chip">
           <CalendarDays size={15} />
@@ -40,24 +40,24 @@ export function Dashboard() {
         <div className="welcome-copy">
           <span className="welcome-label">
             <span />
-            LET’S MAKE THINGS HAPPEN
+            YOUR DAY, SIMPLIFIED
           </span>
           <h2>
             Welcome back, {state.profile.name.split(" ")[0]}
             <span className="welcome-comma">.</span>
           </h2>
           <p>
-            Your next great service starts here. Manage requests,
-            <br className="desktop-break" /> connect your workers, and keep your business moving.
+            You have {state.requests.filter((r) => r.status === "New Requests").length} new requests
+            to review.
+            <br className="desktop-break" /> Start with a request, choose a worker, then send your
+            offer.
           </p>
           <div className="actions">
-            <Link className="btn btn-primary" to="/services" search={{ status: "add" }}>
-              <Plus size={17} />
-              Add New Service
+            <Link className="btn btn-primary" to="/requests">
+              <Inbox size={18} /> Review Requests <ArrowRight size={16} />
             </Link>
-            <Link className="btn btn-white" to="/requests">
-              View Incoming Requests
-              <ArrowRight size={16} />
+            <Link className="btn btn-white" to="/services" search={{ status: "add" }}>
+              <Plus size={17} /> Add New Service
             </Link>
           </div>
         </div>
@@ -82,6 +82,54 @@ export function Dashboard() {
               <small>Your skills, their peace of mind.</small>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="quick-actions-section" aria-label="Quick actions">
+        <div className="section-label">
+          <h2>What would you like to do?</h2>
+          <span>Your everyday shortcuts</span>
+        </div>
+        <div className="quick-actions-grid">
+          <Link to="/requests" className="quick-action">
+            <span className="quick-action-icon primary">
+              <Inbox size={22} />
+            </span>
+            <div>
+              <strong>Review requests</strong>
+              <small>See what customers need</small>
+            </div>
+            <ArrowUpRight size={18} />
+          </Link>
+          <Link to="/workers" className="quick-action">
+            <span className="quick-action-icon teal">
+              <UsersRound size={22} />
+            </span>
+            <div>
+              <strong>Manage workers</strong>
+              <small>Check team availability</small>
+            </div>
+            <ArrowUpRight size={18} />
+          </Link>
+          <Link to="/offers" className="quick-action">
+            <span className="quick-action-icon violet">
+              <BriefcaseBusiness size={22} />
+            </span>
+            <div>
+              <strong>Track offers & jobs</strong>
+              <small>Follow every assignment</small>
+            </div>
+            <ArrowUpRight size={18} />
+          </Link>
+          <Link to="/services" className="quick-action">
+            <span className="quick-action-icon warning">
+              <Layers3 size={22} />
+            </span>
+            <div>
+              <strong>Manage services</strong>
+              <small>Update your service catalog</small>
+            </div>
+            <ArrowUpRight size={18} />
+          </Link>
         </div>
       </section>
       <div className="stats-grid six">
@@ -184,6 +232,7 @@ export function Dashboard() {
                         params={{ requestId: r.id }}
                         aria-label={`View request ${r.id}`}
                       >
+                        <span>View</span>
                         <ArrowUpRight size={17} />
                       </Link>
                     </td>
